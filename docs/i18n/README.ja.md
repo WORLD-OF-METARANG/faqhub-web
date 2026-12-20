@@ -1,0 +1,240 @@
+<!-- METARANG-7LANG-HEADER-START -->
+<div dir="ltr" lang="ja-JP" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / faqhub-web" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/faqhub-web" />
+  <meta itemprop="programmingLanguage" content="TypeScript, TSX, Next.js 15 App Router, React 19, Tailwind CSS 3, CKEditor 5" />
+  <meta itemprop="license" content="https://www.gnu.org/licenses/agpl-3.0" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="ja-JP" />
+
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+
+**公式言語 (7/7):** [English](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.ja.md)
+
+> **アーキテクチャ上の役割** (`frontend-engineering` · `REPO-016`): Next.js 15.5.27 / React 19.1.0 / TypeScript 5 / CKEditor 5 で構築された Metarang コミュニティ Q&A・ナレッジベースフロントエンド（`انجمن حم` / `faqhub.ir`）。13 の App Router ページ、42 コンポーネント、`xss` ベースの内容サニタイズ、JSON-LD SEO、`Sentry` トンネル、`/api/auth/session` 連携を備えます。
+<!-- METARANG-7LANG-HEADER-END -->
+
+# WORLD-OF-METARANG / `faqhub-web` (`REPO-016`)
+
+`WORLD-OF-METARANG/faqhub-api`（`api.faqhub.ir/api`）と連携する公式 **Metarang コミュニティ Q&A・ナレッジベース・ゲーミフィケーションモデレーションフロントエンド（`انجمن حم` / `faqhub.ir`）**（`WORLD-OF-METARANG/faqhub-web`、`REPO-016`、`faq-frontend@0.1.0`、`GNU AGPL-3.0-only`）。**Next.js 15.5.27**（`output: 'standalone'`）、**React 19.1.0**、**TypeScript 5**、**Tailwind CSS 3.4.17**、**CKEditor 5（`49.0.0`）**、**xss（`1.0.15`）**、**Sentry Next.js（`10.71.0`）** で構築され、**13 の App Router ページ**、**42 コンポーネント**、`/api/auth/session` を備えます*（旧 README の誤った Laravel + Vue 3 記述を刷新しました）*。
+
+---
+
+## 1. アーキテクチャ上の役割と 4D ガバナンス分類
+
+| ガバナンス軸 | ソースコード検証済み実測値 | 証跡ソース |
+| :--- | :--- | :--- |
+| **リポジトリ ID・スラッグ** | `REPO-016` · `WORLD-OF-METARANG/faqhub-web` | `audit-engine/catalog/index-40-repos.json` |
+| **パッケージ・バージョン** | `faq-frontend@0.1.0` (`next@15.5.27` + `react@19.1.0` + `ckeditor5@49.0.0`) · `GNU AGPL-3.0-only` | `package.json` / `composer.json`, `LICENSE` |
+| **科学ブランチ** | `frontend-engineering` (`stage5b-portals`, Wave `MR-README-02-WAVE2`) | `technical-analysis.json` (`2.3.0`) |
+| **実行プレーン** | `Web-Portal-SSR-SPA` · `nextjs15-standalone-qa-portal` | `next.config.ts` / `vite.config.js` / `Dockerfile` |
+| **重要度・監査準備度** | `Tier-3-Experience-Edge` · **83%** (`AUDIT-v2026.12.19-R3`) | `FORENSIC_DOSSIER.md` |
+| **基準コミット SHA (`main`)** | `1f6465a870198f54b0d421998d09656f7f2a7933` (`origin/main`) | `git rev-parse origin/main` |
+| **コードベース規模** | `149` tracked files · `17,349` non-test LOC · `0` test LOC (`17,349` total) | Direct Git + AST scan |
+| **エクスポートシンボル・テスト** | **`181`** indexed symbols (`104` modules) · **`0`** test cases (`0` files) | `code-graph/snapshots/repos/faqhub-web.symbols.json` |
+| **対応 Bale ワーキンググループ** | `repo:faqhub-web` (`github-bale-router/kv-seed.json`) | `github-bale-router/kv-seed.json` |
+| **アトミックロック連携先** | `faqhub-api`, `sso-core`, `shared-sdk`, `i18n-engine`, `ui-ux`, `ci-actions` | `repo-topology/topology/edges.json` |
+
+---
+
+## 2. リポジトリ間アーキテクチャと実行フロー
+
+### 2.1 リポジトリ間トポロジーと影響範囲フローチャート
+
+```mermaid
+flowchart LR
+    subgraph Browser["Q&A Citizen Browser (Next.js 15.5.27 / React 19.1.0)"]
+        QA["13 App Router Pages + 42 Components\nQuestions · Answers · Comments · Votes · Authors"]
+        CK["CKEditor 5 Rich Editor + SanitizedContent (xss@1.0.15)"]
+        AUTH["AuthContext (React Context)\nlocalStorage['auth_token'] + /api/auth/session Sync"]
+    end
+
+    subgraph NextServer["Next.js Standalone Server (:3005)"]
+        SSR["Server Components + getServerAuth()\nReads HttpOnly auth_token Cookie"]
+        SESS["Route Handler: POST/DELETE /api/auth/session"]
+        RW["next.config.ts Rewrite (/api/:path* -> backendApiUrl)\nCSP · X-Frame-Options: DENY · Sentry Tunnel"]
+    end
+
+    subgraph Upstream["Backend API & Observability"]
+        FAPI["faqhub-api (Laravel 13 · api.faqhub.ir/api)"]
+        SSO["sso-core (Time-Tunnel OAuth /auth/redirect)"]
+        SENTRY["Sentry Self-Hosted (sentry.irpsc.com)"]
+    end
+
+    QA --> CK
+    QA --> AUTH --> SESS
+    SSR --> FAPI
+    AUTH --> RW --> FAPI
+    FAPI -. "OAuth Login" .-> SSO
+    NextServer -. "/sentry-tunnel" .-> SENTRY
+```
+
+### 2.2 ランタイムリクエストと認証シーケンス
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Citizen as Citizen Browser
+    participant App as faqhub-web (Next.js 15 App Router)
+    participant Sess as /api/auth/session Route Handler
+    participant API as faqhub-api (Laravel 13)
+    participant SSO as sso-core (Time-Tunnel OAuth)
+
+    Citizen->>App: GET /questions/[slug]
+    App->>API: Server Fetch /api/questions/{slug} + /api/auth/me (getServerAuth)
+    API-->>App: Question + Answers + AuthUser JSON
+    App-->>Citizen: SSR HTML + JSON-LD + SanitizedContent (xss)
+    Citizen->>App: Click Login
+    App->>API: POST /api/auth/redirect
+    API-->>SSO: Time-Tunnel OAuth Authorization
+    SSO-->>App: Callback with Bearer Token
+    App->>Sess: POST /api/auth/session { token } (sets HttpOnly auth_token cookie)
+    App->>API: POST /api/questions/{id}/answers (Authorization: Bearer via /api/* rewrite)
+    API-->>App: Created Answer + Gamification Score Delta
+```
+
+---
+
+## 3. コードベース構造と主要エクスポートシンボル一覧
+
+以下の表は、`origin/main` の直接 AST 解析により抽出された主要なアーキテクチャエントリポイント、セキュリティミドルウェア、API クライアント、および主要本番モジュールを索引化したものです（全シンボルのスナップショットは `WORLD-OF-METARANG/code-graph` に保管されています）。
+
+| ファイルパス | 行数 | 種別 | エクスポートシンボル / 主な責務 |
+| :--- | :---: | :--- | :--- |
+| `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI` |
+| `next.config.ts` | 176 | `ts` | *(entrypoint / config)* |
+| `src/app/layout.tsx` | 37 | `tsx` | `metadata`, `RootLayout` |
+| `src/app/page.tsx` | 91 | `tsx` | `dynamic`, `revalidate`, `generateMetadata`, `HomePage` |
+| `src/app/questions/[slug]/page.tsx` | 129 | `tsx` | `revalidate`, `generateMetadata`, `QuestionDetailsPage` |
+| `src/app/categories/[slug]/page.tsx` | 99 | `tsx` | `dynamic`, `generateMetadata`, `CategoryPage` |
+| `src/app/tags/[slug]/page.tsx` | 99 | `tsx` | `dynamic`, `generateMetadata`, `TagPage` |
+| `src/app/authors/[username]/page.tsx` | 153 | `tsx` | `generateMetadata`, `AuthorDetailPage` |
+| `src/app/activities/page.tsx` | 137 | `tsx` | `dynamic`, `revalidate`, `generateMetadata`, `ActivityPage` |
+| `src/app/profile/page.tsx` | 682 | `tsx` | `ProfilePage` |
+| `src/app/api/auth/session/route.ts` | 57 | `ts` | `POST`, `DELETE` |
+| `src/app/sentry-test/page.tsx` | 33 | `tsx` | `metadata`, `SentryTestPage` |
+| `src/contexts/AuthContext.tsx` | 451 | `tsx` | `AuthProvider`, `useAuth` |
+| `src/services/api.ts` | 1189 | `ts` | `API_ERROR_MESSAGES`, `isAuthError`, `apiService` |
+| `src/lib/serverAuth.ts` | 45 | `ts` | `getServerAuth` |
+| `src/lib/sanitize.ts` | 300 | `ts` | `sanitizeHtml`, `sanitizeContent`, `escapeHtml`, `stripHtmlTags`, `decodeHtmlEntities`, `htmlToPlainText` |
+| `src/lib/schema.ts` | 414 | `ts` | `SITE_URL`, `SITE_NAME`, `LOGO_URL`, `JsonLdNode`, `serializeJsonLd`, `absoluteUrl` |
+| `src/components/layout/AppLayout.tsx` | 181 | `tsx` | `AppLayout` |
+| `src/components/ui/SanitizedContent.tsx` | 27 | `tsx` | `SanitizedContent` |
+| `src/components/question/AnswersSection.tsx` | 666 | `tsx` | `AnswersSection` |
+| `src/components/layout/Sidebar.tsx` | 574 | `tsx` | `Sidebar` |
+| `src/components/question/QuestionContent.tsx` | 563 | `tsx` | `QuestionContent` |
+| `src/components/SearchComponent.tsx` | 503 | `tsx` | `SearchComponent` |
+| `src/components/question/CommentsSection.tsx` | 475 | `tsx` | `CommentsSection` |
+| `src/components/QuestionModal.tsx` | 474 | `tsx` | `QuestionModal` |
+| `src/components/layout/Footer.tsx` | 470 | `tsx` | `Footer` |
+
+---
+
+## 4. リポジトリ間契約・SDK バインディング・セキュリティ検証マトリクス
+
+本ドキュメント整備ウェーブでは本番ランタイムコードを変更せず、すべてのリポジトリ間契約、バックエンド API スキーマ、認証境界、XSS/CSP 態勢、およびエコシステム連携（`shared-sdk`、`i18n-engine`、`ui-ux`）を行単位で検証しました。
+
+| 契約・セキュリティ検証項目 | ソースコード実測状態 | 監査参照先 |
+| :--- | :--- | :--- |
+| **Upstream API (`faqhub-api`)** | Rewrites `/api/:path*` to `SERVER_API_URL || NEXT_PUBLIC_API_URL` (`https://api.faqhub.ir/api` in prod); `src/services/api.ts` (1,190 LOC) deduplicates in-flight SSR GETs | `next.config.ts:85-92`, `src/services/api.ts:18-31` |
+| **SSR/CSR Auth Token Boundary (`SEC-FHW-01`)** | `src/app/layout.tsx:24,30` serializes `getServerAuth()` `initialToken` into client RSC props (`AuthContext.tsx:88,211` stores it in `localStorage['auth_token']`), defeating `HttpOnly` cookie isolation; `POST /api/auth/session` lacks backend verification & CSRF checks | `src/app/layout.tsx:24-30`, `src/app/api/auth/session/route.ts:22-38` |
+| **HTTP Security Headers & CSP (`SEC-FHW-03`)** | Sets `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and CSP (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), but omits HSTS, allows `script-src 'unsafe-inline'`, and sends deprecated `X-XSS-Protection` | `next.config.ts:95-146` |
+| **UGC XSS Sanitization & JSON-LD SEO** | `SanitizedContent.tsx` filters CKEditor HTML with `xss@1.0.15` (`src/lib/sanitize.ts`); `JsonLd.tsx` escapes `<` as `\u003c` via `serializeJsonLd()` (`src/lib/schema.ts:25-27`) | `src/lib/sanitize.ts`, `src/lib/schema.ts:25-27` |
+| **Lockfile Supply Chain (`SEC-FHW-02`)** | `package-lock.json` contains **279** `package-mirror.liara.ir` tarball URLs causing `npm ci` to fail with `EALLOWREMOTE` on npm v12; redirecting to `registry.npmjs.org` yields clean `type-check`, `lint`, and `next build` | `package-lock.json` (`279` hits) |
+| **Zero Automated Tests (`TEST-FHW-01`)** | `0` test files (`0` unit tests, `0` E2E specs) across `17,349` LOC; queued for Vitest + Playwright coverage (`MR-FHW-03`) | Repository-wide AST scan |
+| **Dark-Mode, RTL & SDK Parity (`SEC-FHW-05`)** | Hardcoded `<html lang="fa" dir="rtl">` (`0/7` `i18n-engine`, `0` `@world-of-metarang/shared-sdk`); `AppLayout.tsx:14-41` initializes `'light'` before hydration; Tailwind v3.4.17 lags v4 | `src/app/layout.tsx:27`, `AppLayout.tsx:14-41` |
+| **Env & PM2 Hygiene (`SEC-FHW-04`)** | Missing `.env.example`; `ecosystem.config.js:8,12,46` uses `instances: 'max'` and `PORT: 3000` (vs `Dockerfile` `3005`) and legacy `iranpsc/faq-frontend.git`; `package.json:14` keeps removed `next export` | `ecosystem.config.js`, `package.json:14,27` |
+
+### 4.1 標準検証および統合コードスニペット
+
+```bash
+# TypeScript type-check, ESLint & Next.js 15 standalone build
+npm run type-check
+npm run lint
+npm run build
+
+# Start standalone production server on port 3005
+PORT=3005 node .next/standalone/server.js
+```
+
+---
+
+## 5. 正確なインストール・同期・ビルド・テストコマンド
+
+依存関係のインストール、静的型・スタイル検査、本番ビルド、および自動テストのローカル実行には、以下の決定論的コマンドを使用してください。
+
+```bash
+# 1. Clone repository
+git clone https://github.com/WORLD-OF-METARANG/faqhub-web.git
+cd faqhub-web
+
+# 2. Install dependencies (Node.js 20/22 LTS)
+# Note (SEC-FHW-02): baseline package-lock.json references 279 liara.ir mirror URLs;
+# regenerate against https://registry.npmjs.org/ if npm v12 raises EALLOWREMOTE.
+npm ci
+
+# 3. Export environment variables (NEXT_PUBLIC_API_URL & SERVER_API_URL)
+export NEXT_PUBLIC_API_URL=http://localhost:8000/api
+export SERVER_API_URL=http://localhost:8000/api
+
+# 4. Run development server (Turbopack)
+npm run dev
+
+# 5. Typecheck, lint & production standalone build
+npm run type-check
+npm run lint
+npm run build
+```
+
+---
+
+## 6. 環境変数とランタイム設定マトリクス
+
+すべてのランタイム設定は環境変数（`.env` またはコンテナ環境）から読み込まれます。本番シークレット、秘密鍵、実際の Sentry DSN を Git リポジトリにコミットしないでください。
+
+| 環境変数 | スコープ / 必須区分 | 既定値 / 安全な例 | 用途 |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | Client + Build (Required) | `http://localhost:8000/api` (dev) / `https://api.faqhub.ir/api` (prod) | Browser API base URL (supports relative `/api` rewrite) |
+| `SERVER_API_URL` | Server SSR (Recommended) | `https://api.faqhub.ir/api` | Internal upstream Laravel `faqhub-api` base URL for SSR & `/api/*` rewrites |
+| `AUTH_COOKIE_MAX_AGE` | Server Route Handler | `2592000` (30 days) | Max-Age seconds for `HttpOnly` `auth_token` cookie set by `/api/auth/session` |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_ORG` / `SENTRY_PROJECT` | Observability (Optional) | *(empty)* | Sentry telemetry routed through `/sentry-tunnel` (`sentry.irpsc.com`) |
+| `SENTRY_AUTH_TOKEN` | CI Secret (Optional) | *(secret)* | Authenticates Sentry release/sourcemap upload in `withSentryConfig` |
+| `PORT` / `HOSTNAME` | Runtime Container | `3005` / `0.0.0.0` | Listening port for `next start -p 3005` and Docker standalone server |
+| `ANALYZE` | Build (Optional) | `false` | Enables bundle analysis mode when running `npm run analyze` |
+
+---
+
+## 7. `ci-actions@v2` 4段階ゼロオーバーライド品質ゲート
+
+本リポジトリは **`ci-actions@v2` 4段階ゼロオーバーライド品質ゲート** によって統治され、すべての Pull Request でガバナンス、自動 CI、決定論的セキュリティスキャン、AI 仕様準拠が強制されます。
+
+| CI レイヤー / ゲート | ワークフロー / アクション | 強制モード | リポジトリ検証状態 |
+| :--- | :--- | :--- | :--- |
+| **レイヤー 1 — ガバナンス** | `reusable-pr-governance.yml@v2` | ブロッキング（例外なし） | Conventional Commit タイトル、`Task-UID`、`Citizen-ID`、DCO 署名、`Closes` 紐付けを強制。 |
+| **レイヤー 2 — Auto-CI** | `reusable-auto-ci.yml@v2` | ブロッキング | 技術スタックを自動判定し、ビルド・Lint・型チェック・単体テスト・JSON/YAML 検証を実行。 |
+| **レイヤー 3 — セキュリティゲート** | `reusable-security-gate.yml@v2` | ブロッキング（例外なし） | Gitleaks シークレット検出、Semgrep SAST、Trivy 脆弱性スキャン、40 文字 Action SHA 固定を検証。 |
+| **レイヤー 4 — AI 仕様ゲート** | `reusable-ai-spec-gate.yml@v2` | ブロッキング（`gemini-spec-hard-gate`） | PR 差分と `task-hub` 受入基準を照合。*（監査メモ：`metarang-core.yml:37` は現在 `needs: [governance]` であり、`[governance, security-gate]` への強化が予定されています。）* |
+
+---
+
+## 8. `task-hub` Issue-First ワークフロー・XP貢献台帳・5大ガバナンス保管庫
+
+**Metarang オープンソースメタバース** へのすべての貢献は、`WORLD-OF-METARANG/task-hub` が統括する **Issue-First ワークフロー** に従い、**XP貢献台帳および国際エンジニア実績** に記録されます：
+
+1. **承認済み `Task-UID` の確認：** ブランチをプッシュする前に、GitHub Sub-Issues API 経由で親ウェーブ Issue（`MR-README-02-WAVE2` は `WORLD-OF-METARANG/task-hub#101`）に紐づくサブ Issue の存在を確認します。
+2. **クリーンなブランチ作成と DCO 署名：** `origin/main` からブランチを作成し（`main` への直接プッシュ禁止）、全コミットに `git commit -s` の DCO 署名、`LF` 改行、`(<TASK-UID>)` を含む Conventional Commits を適用します。
+3. **バイリンガル引き継ぎと 7 言語同期：** 成果物を `docs/tasks/<TASK-UID>/README.md` に記録し、アーキテクチャ変更時は 7 言語すべての `README` を同期更新します。
+4. **4 セクション PR テンプレートと XP 帰属：** `Task-UID`、`Citizen-ID`、親 Issue URL、`Closes WORLD-OF-METARANG/<repo>#<issue>`、検証結果、およびチェック済み `[x]` の DCO・`GNU AGPL-3.0-only` ライセンス同意を記載します。
+5. **段階的自動マージポリシー：** 全 `ci-actions@v2` チェックを通過した低リスクのドキュメント/保管庫 PR は `audit-engine/FORENSIC_MASTER_PLAYBOOK.md` の段階的ポリシーに従い、高リスクの本番コード・セキュリティ・CI 変更は主席アーキテクトの明示的承認を必須とします。
+
+### 同期済み 5大ガバナンス保管庫成果物 (`AUDIT-v2026.12.19-R3`)
+
+| 保管庫 | ガバナンスリポジトリ | 同期済み成果物パス |
+| :---: | :--- | :--- |
+| **Vault 1** | `WORLD-OF-METARANG/audit-engine` | [`catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md`](https://github.com/WORLD-OF-METARANG/audit-engine/blob/feat/forensic-catalog-stages/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md) & `technical-analysis.json` |
+| **Vault 2** | `WORLD-OF-METARANG/code-graph` | [`snapshots/repos/faqhub-web.symbols.json`](https://github.com/WORLD-OF-METARANG/code-graph/blob/feat/mr-readme-00-intel-mesh/snapshots/repos/faqhub-web.symbols.json) |
+| **Vault 3** | `WORLD-OF-METARANG/repo-topology` | [`topology/agents-guides/faqhub-web.GEMINI.md`](https://github.com/WORLD-OF-METARANG/repo-topology/blob/feat/mr-readme-00-intel-mesh/topology/agents-guides/faqhub-web.GEMINI.md) |
+| **Vault 4** | `WORLD-OF-METARANG/executive-specs` | [`architecture/dossiers/frontend-engineering/faqhub-web-charter.md`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/feat/mr-readme-00-intel-mesh/architecture/dossiers/frontend-engineering/faqhub-web-charter.md) |
+| **Vault 5** | `WORLD-OF-METARANG/metarang-media` | [`geo-dossiers/faqhub-web.md`](https://github.com/WORLD-OF-METARANG/metarang-media/blob/feat/mr-readme-00-intel-mesh/geo-dossiers/faqhub-web.md) |
+
+</div>
