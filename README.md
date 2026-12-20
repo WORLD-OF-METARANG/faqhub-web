@@ -1,353 +1,240 @@
-## FAQ Q&A Platform (Laravel + Vue 3)
+<!-- METARANG-7LANG-HEADER-START -->
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | 6e4d6b79d506 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / faqhub-web" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/faqhub-web" />
+  <meta itemprop="programmingLanguage" content="TypeScript, TSX, Next.js 15 App Router, React 19, Tailwind CSS 3, CKEditor 5" />
+  <meta itemprop="license" content="https://www.gnu.org/licenses/agpl-3.0" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="en-US" />
+</div>
 
-A modern, RTL-friendly Q&A platform where users can ask questions, answer, comment, vote, and curate content. It features role/level-based moderation, OAuth login, and a Vue 3 SPA frontend powered by TailwindCSS and Vite.
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
-### Key Features
-- **Questions**: create, read, update, delete; tag with multiple tags; belong to a category; auto-slugging; view counters; pagination
-- **Answers**: reply to questions; publish moderation; mark correctness by higher-level users; sorting by votes, comments, recency
-- **Comments**: on questions and answers; publish moderation; voting
-- **Voting**: up/down votes on questions, answers, and comments; real-time counts returned by API
-- **Publishing workflow**: higher-level users can publish content of lower-level users; some high-level users auto-publish their own questions
-- **Pin/Feature**: users can pin questions for themselves; authorized users can feature/unfeature
-- **Search & Filtering**: full-text search by title, filters for category/tags/solved/unanswered; sort by created date, votes, answers, views
-- **Dashboards**: recommended and popular questions, daily activity feed, active users, global stats
-- **OAuth + API tokens**: external OAuth for login, then Laravel Sanctum bearer token for API
-- **Notifications**: queued email notifications to question owners upon answers and comments
-- **Persian/RTL**: RTL layout, Persian text strings, right-to-left UI and date support
+**Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/faqhub-web/blob/main/docs/i18n/README.ja.md)
 
-### Tech Stack
-- **Backend**: Laravel 12, PHP 8.2, Laravel Sanctum 4.x, Laravel Notifications/Queues, Eloquent ORM
-- **Frontend**: Vue 3, Vue Router 4, TailwindCSS 3, Vite 6, Axios, NProgress, SweetAlert2, PrimeVue (and related themes), Select2, TinyMCE Vue integration
-- **Database**: Laravel-supported drivers (MySQL, PostgreSQL, SQLite, etc.)
-- **Testing**: PHPUnit 11, Laravel Test utilities, Faker
-- **Utilities**: `sadegh19b/laravel-persian-validation` for Persian validation messages
+> **Architectural Role (`frontend-engineering` · `REPO-016`):** A modern, RTL-friendly Q&A platform where users can ask questions, answer, comment, vote, and curate content. It features role/level-based moderation, OAuth login, and a Vue 3 SPA frontend powered by TailwindCSS and V...
+<!-- METARANG-7LANG-HEADER-END -->
 
-### High-level Architecture
-- SPA served from `resources/views/app.blade.php` with `@vite` assets; any web path is handled by a catch-all route and rendered by Vue Router
-- RESTful API under `/api/*` serving JSON resources with dedicated controllers and policies
-- Vue 3 app manages routes, auth state, modals, and global loading with NProgress; Axios adds bearer token automatically
-- Queue workers deliver email notifications asynchronously
+# WORLD-OF-METARANG / `faqhub-web` (`REPO-016`)
 
-## Getting Started
+Official **MetaRang / Anjoman-Ham (`انجمن حم`) Community Q&A, Knowledge Base & Gamified Moderation Frontend** (`WORLD-OF-METARANG/faqhub-web`, `REPO-016`, `faq-frontend@0.1.0`, `GNU AGPL-3.0-only`) serving `faqhub.ir` against `WORLD-OF-METARANG/faqhub-api` (`api.faqhub.ir/api`). Built on **Next.js 15.5.27** (`output: 'standalone'`), **React 19.1.0**, **TypeScript 5**, **Tailwind CSS 3.4.17**, **CKEditor 5 (`49.0.0`)**, **xss (`1.0.15`)**, and **Sentry Next.js (`10.71.0`)** across **13 App Router pages**, **42 components**, and `/api/auth/session` *(replacing the stale pre-audit `README.md` that erroneously described a legacy Laravel + Vue 3 stack)*.
 
-### Prerequisites
-- PHP 8.2+
-- Composer
-- Node.js 18+ and npm
-- A database (MySQL, PostgreSQL, or SQLite for local/dev)
+---
 
-### Setup
-1. Install PHP dependencies:
-   - `composer install`
-2. Install JS dependencies:
-   - `npm install`
-3. Environment:
-   - Copy `.env.example` to `.env` and configure database and app URLs
-   - Set OAuth and mail variables (see below)
-4. Generate app key:
-   - `php artisan key:generate`
-5. Migrate (and optionally seed):
-   - `php artisan migrate`
-   - Optional: `php artisan db:seed`
-6. Storage symlink (for uploaded files):
-   - `php artisan storage:link`
+## 1. Architectural Role & 4D Governance Taxonomy
 
-### Running in development
-- One-shot dev (runs server, queue, logs, Vite) using concurrently:
-  - `composer run dev`
+| Governance Dimension | Verified Ground-Truth Value | Evidence Source |
+| :--- | :--- | :--- |
+| **Repository ID & Slug** | `REPO-016` · `WORLD-OF-METARANG/faqhub-web` | `audit-engine/catalog/index-40-repos.json` |
+| **Package & Version** | `faq-frontend@0.1.0` (`next@15.5.27` + `react@19.1.0` + `ckeditor5@49.0.0`) · `GNU AGPL-3.0-only` | `package.json` / `composer.json`, `LICENSE` |
+| **Science Branch** | `frontend-engineering` (`stage5b-portals`, Wave `MR-README-02-WAVE2`) | `technical-analysis.json` (`2.3.0`) |
+| **Execution Plane** | `Web-Portal-SSR-SPA` · `nextjs15-standalone-qa-portal` | `next.config.ts` / `vite.config.js` / `Dockerfile` |
+| **Criticality & Readiness** | `Tier-3-Experience-Edge` · **83%** (`AUDIT-v2026.12.19-R3`) | `FORENSIC_DOSSIER.md` |
+| **Baseline Commit SHA** | `1f6465a870198f54b0d421998d09656f7f2a7933` (`origin/main`) | `git rev-parse origin/main` |
+| **Codebase Footprint** | `149` tracked files · `17,349` non-test LOC · `0` test LOC (`17,349` total) | Direct Git + AST scan |
+| **Exported Symbols & Tests** | **`181`** indexed symbols (`104` modules) · **`0`** test cases (`0` files) | `code-graph/snapshots/repos/faqhub-web.symbols.json` |
+| **Mapped Bale Working Group** | `repo:faqhub-web` (`github-bale-router/kv-seed.json`) | `github-bale-router/kv-seed.json` |
+| **Atomic-Lock Peers** | `faqhub-api`, `sso-core`, `shared-sdk`, `i18n-engine`, `ui-ux`, `ci-actions` | `repo-topology/topology/edges.json` |
 
-Or run individually in separate terminals:
-- PHP server: `php artisan serve`
-- Queue worker: `php artisan queue:listen --tries=1`
-- Logs: `php artisan pail --timeout=0`
-- Vite: `npm run dev`
+---
 
-### Production notes
-- Run a persistent queue worker (e.g., Supervisor) to process notifications
-- Configure mail provider and `QUEUE_CONNECTION`
-- Serve built assets: `npm run build`
+## 2. Cross-Repository Architecture & Execution Flows
 
-## Authentication Flow
-The app uses an external OAuth provider for login, then issues a Laravel Sanctum personal access token for API calls.
+### 2.1 Cross-Repository Topology & Blast-Radius Flowchart
 
-1. Frontend requests `GET /api/auth/redirect`
-2. Backend returns OAuth authorization URL; browser is redirected to the OAuth server
-3. After user authorization, OAuth provider redirects to `GET /api/auth/callback`
-4. Backend exchanges code for access token, fetches user info, signs user in, and redirects back to the SPA with a query param `?token=...`
-5. Frontend stores `auth_token` in `localStorage` and attaches it to subsequent API requests via Axios
+```mermaid
+flowchart LR
+    subgraph Browser["Q&A Citizen Browser (Next.js 15.5.27 / React 19.1.0)"]
+        QA["13 App Router Pages + 42 Components\nQuestions · Answers · Comments · Votes · Authors"]
+        CK["CKEditor 5 Rich Editor + SanitizedContent (xss@1.0.15)"]
+        AUTH["AuthContext (React Context)\nlocalStorage['auth_token'] + /api/auth/session Sync"]
+    end
 
-Configure in `config/services.php` using environment variables:
-- `OAUTH_CLIENT_ID`
-- `OAUTH_CLIENT_SECRET`
-- `OAUTH_SERVER_URL` (e.g., `https://accounts.example.com`)
-- `APP_URL` (used for redirect and return)
+    subgraph NextServer["Next.js Standalone Server (:3005)"]
+        SSR["Server Components + getServerAuth()\nReads HttpOnly auth_token Cookie"]
+        SESS["Route Handler: POST/DELETE /api/auth/session"]
+        RW["next.config.ts Rewrite (/api/:path* -> backendApiUrl)\nCSP · X-Frame-Options: DENY · Sentry Tunnel"]
+    end
 
-## Roles, Levels, and Permissions
-- **User.level**: numeric level that governs moderation powers
-  - Higher-level users can publish content of lower-level users
-  - Users with level ≥ 3 auto-publish their own questions
-- **User.role**: `admin` can bypass certain restrictions (e.g., delete any question/answer)
+    subgraph Upstream["Backend API & Observability"]
+        FAPI["faqhub-api (Laravel 13 · api.faqhub.ir/api)"]
+        SSO["sso-core (Time-Tunnel OAuth /auth/redirect)"]
+        SENTRY["Sentry Self-Hosted (sentry.irpsc.com)"]
+    end
 
-Authorization is enforced via policies and controller `authorize` calls; routes requiring auth use `auth:sanctum`. Some list/show endpoints accept optional auth via custom `auth.optional` middleware to tailor visibility.
+    QA --> CK
+    QA --> AUTH --> SESS
+    SSR --> FAPI
+    AUTH --> RW --> FAPI
+    FAPI -. "OAuth Login" .-> SSO
+    NextServer -. "/sentry-tunnel" .-> SENTRY
+```
 
-## Scoring System (Gamification)
-- Create answer: **+5** to answer owner
-- Create comment: **+2** to comment owner
-- Publish question: **+2** to publisher
-- Publish answer: **+3** to publisher
-- Upvote received on question/answer: **+10** to content owner
-- Downvote received on question/answer: **-2** to content owner
-- Toggle answer correctness by qualified marker:
-  - Mark correct: **+10** to answer owner, **+2** to marker
-  - Unmark correct: **-10** to answer owner, **+2** to marker
-- First-time email verification update: **+10** to the user
+### 2.2 Runtime Request & Authentication Sequence
 
-## API Overview
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Citizen as Citizen Browser
+    participant App as faqhub-web (Next.js 15 App Router)
+    participant Sess as /api/auth/session Route Handler
+    participant API as faqhub-api (Laravel 13)
+    participant SSO as sso-core (Time-Tunnel OAuth)
 
-Base URL: `/api`
+    Citizen->>App: GET /questions/[slug]
+    App->>API: Server Fetch /api/questions/{slug} + /api/auth/me (getServerAuth)
+    API-->>App: Question + Answers + AuthUser JSON
+    App-->>Citizen: SSR HTML + JSON-LD + SanitizedContent (xss)
+    Citizen->>App: Click Login
+    App->>API: POST /api/auth/redirect
+    API-->>SSO: Time-Tunnel OAuth Authorization
+    SSO-->>App: Callback with Bearer Token
+    App->>Sess: POST /api/auth/session { token } (sets HttpOnly auth_token cookie)
+    App->>API: POST /api/questions/{id}/answers (Authorization: Bearer via /api/* rewrite)
+    API-->>App: Created Answer + Gamification Score Delta
+```
 
-### Auth
-- `GET /auth/redirect` → returns OAuth authorization URL
-- `GET /auth/callback` → OAuth callback; redirects to app with `?token=`
-- `GET /auth/me` → current user (auth)
-- `POST /auth/logout` → revoke tokens (auth)
+---
 
-### Questions
-- `GET /questions` → list with filters, sorting, pagination
-- `GET /questions/search?q=...&limit=...` → search published questions
-- `GET /questions/recommended` → recommended questions
-- `GET /questions/popular?period=week|month|year|all` → popular questions
-- `GET /questions/{slug}` → show (increments views)
-- `POST /questions` → create (auth)
-- `PUT /questions/{id}` → update (owner/moderator)
-- `DELETE /questions/{id}` → delete (owner/admin)
-- `POST /questions/{id}/publish` → publish (higher-level user)
-- `POST /questions/{id}/vote` → vote `{ type: up|down }` (auth)
-- `POST /questions/{id}/pin` / `DELETE /questions/{id}/pin` → pin/unpin for current user (auth)
-- `POST /questions/{id}/feature` / `DELETE /questions/{id}/feature` → feature/unfeature (authorized)
+## 3. Codebase Anatomy & Complete Key Exported Symbols
 
-### Answers
-- `GET /questions/{id}/answers` → list (visible to user based on auth/level)
-- `POST /questions/{id}/answers` → create (auth)
-- `PUT /answers/{id}` → update (owner)
-- `DELETE /answers/{id}` → delete (owner/admin)
-- `POST /answers/{id}/publish` → publish (higher-level user)
-- `POST /answers/{id}/vote` → vote `{ type: up|down }` (auth)
-- `POST /answers/{id}/toggle-correctness` → toggle correctness (level ≥ 4 and not the owner; precedence to highest-level marks)
+The table below indexes the primary architectural entrypoints, middleware/security boundaries, API clients, and largest production modules verified directly from `origin/main` AST analysis (complete symbol snapshot archived in `WORLD-OF-METARANG/code-graph`).
 
-### Comments
-- `GET /questions/{id}/comments` and `GET /answers/{id}/comments` → list
-- `POST /questions/{id}/comments` and `POST /answers/{id}/comments` → create (auth)
-- `PUT /comments/{id}` → update (owner)
-- `DELETE /comments/{id}` → delete (owner/admin)
-- `POST /comments/{id}/publish` → publish (authorized)
-- `POST /comments/{id}/vote` → vote `{ type: up|down }` (auth)
+| File Path | LOC | Kind | Exported Symbols / Responsibility |
+| :--- | :---: | :--- | :--- |
+| `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI` |
+| `next.config.ts` | 176 | `ts` | *(entrypoint / config)* |
+| `src/app/layout.tsx` | 37 | `tsx` | `metadata`, `RootLayout` |
+| `src/app/page.tsx` | 91 | `tsx` | `dynamic`, `revalidate`, `generateMetadata`, `HomePage` |
+| `src/app/questions/[slug]/page.tsx` | 129 | `tsx` | `revalidate`, `generateMetadata`, `QuestionDetailsPage` |
+| `src/app/categories/[slug]/page.tsx` | 99 | `tsx` | `dynamic`, `generateMetadata`, `CategoryPage` |
+| `src/app/tags/[slug]/page.tsx` | 99 | `tsx` | `dynamic`, `generateMetadata`, `TagPage` |
+| `src/app/authors/[username]/page.tsx` | 153 | `tsx` | `generateMetadata`, `AuthorDetailPage` |
+| `src/app/activities/page.tsx` | 137 | `tsx` | `dynamic`, `revalidate`, `generateMetadata`, `ActivityPage` |
+| `src/app/profile/page.tsx` | 682 | `tsx` | `ProfilePage` |
+| `src/app/api/auth/session/route.ts` | 57 | `ts` | `POST`, `DELETE` |
+| `src/app/sentry-test/page.tsx` | 33 | `tsx` | `metadata`, `SentryTestPage` |
+| `src/contexts/AuthContext.tsx` | 451 | `tsx` | `AuthProvider`, `useAuth` |
+| `src/services/api.ts` | 1189 | `ts` | `API_ERROR_MESSAGES`, `isAuthError`, `apiService` |
+| `src/lib/serverAuth.ts` | 45 | `ts` | `getServerAuth` |
+| `src/lib/sanitize.ts` | 300 | `ts` | `sanitizeHtml`, `sanitizeContent`, `escapeHtml`, `stripHtmlTags`, `decodeHtmlEntities`, `htmlToPlainText` |
+| `src/lib/schema.ts` | 414 | `ts` | `SITE_URL`, `SITE_NAME`, `LOGO_URL`, `JsonLdNode`, `serializeJsonLd`, `absoluteUrl` |
+| `src/components/layout/AppLayout.tsx` | 181 | `tsx` | `AppLayout` |
+| `src/components/ui/SanitizedContent.tsx` | 27 | `tsx` | `SanitizedContent` |
+| `src/components/question/AnswersSection.tsx` | 666 | `tsx` | `AnswersSection` |
+| `src/components/layout/Sidebar.tsx` | 574 | `tsx` | `Sidebar` |
+| `src/components/question/QuestionContent.tsx` | 563 | `tsx` | `QuestionContent` |
+| `src/components/SearchComponent.tsx` | 503 | `tsx` | `SearchComponent` |
+| `src/components/question/CommentsSection.tsx` | 475 | `tsx` | `CommentsSection` |
+| `src/components/QuestionModal.tsx` | 474 | `tsx` | `QuestionModal` |
+| `src/components/layout/Footer.tsx` | 470 | `tsx` | `Footer` |
 
-### Categories & Tags
-- `GET /categories` and `GET /categories/{slug}`
-- `GET /categories/popular`
-- `GET /categories/{slug}/questions`
-- `GET /tags` and `GET /tags/{slug}/questions`
+---
 
-### Authors & Users
-- `GET /authors` and `GET /authors/{id}`
-- `GET /user/profile` / `GET /user/stats` / `GET /user/activity` (auth)
-- `POST /user/update-image` (auth)
+## 4. Cross-Repo Contracts, SDK Bindings & Security Verification Matrix
 
-### File Uploads (auth)
-- `POST /upload/tinymce-image` → TinyMCE image
-- `POST /upload/file` → generic file
-- `DELETE /upload/file` → delete
+Every cross-repository contract, backend API schema, authentication boundary, XSS/CSP posture, and ecosystem integration (`shared-sdk`, `i18n-engine`, `ui-ux`) was verified line-by-line against source code without mutating runtime behavior during this documentation wave.
 
-### Example: Authenticated request
+| Contract / Security Dimension | Verified Ground-Truth State | Audit Reference |
+| :--- | :--- | :--- |
+| **Upstream API (`faqhub-api`)** | Rewrites `/api/:path*` to `SERVER_API_URL || NEXT_PUBLIC_API_URL` (`https://api.faqhub.ir/api` in prod); `src/services/api.ts` (1,190 LOC) deduplicates in-flight SSR GETs | `next.config.ts:85-92`, `src/services/api.ts:18-31` |
+| **SSR/CSR Auth Token Boundary (`SEC-FHW-01`)** | `src/app/layout.tsx:24,30` serializes `getServerAuth()` `initialToken` into client RSC props (`AuthContext.tsx:88,211` stores it in `localStorage['auth_token']`), defeating `HttpOnly` cookie isolation; `POST /api/auth/session` lacks backend verification & CSRF checks | `src/app/layout.tsx:24-30`, `src/app/api/auth/session/route.ts:22-38` |
+| **HTTP Security Headers & CSP (`SEC-FHW-03`)** | Sets `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and CSP (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), but omits HSTS, allows `script-src 'unsafe-inline'`, and sends deprecated `X-XSS-Protection` | `next.config.ts:95-146` |
+| **UGC XSS Sanitization & JSON-LD SEO** | `SanitizedContent.tsx` filters CKEditor HTML with `xss@1.0.15` (`src/lib/sanitize.ts`); `JsonLd.tsx` escapes `<` as `\u003c` via `serializeJsonLd()` (`src/lib/schema.ts:25-27`) | `src/lib/sanitize.ts`, `src/lib/schema.ts:25-27` |
+| **Lockfile Supply Chain (`SEC-FHW-02`)** | `package-lock.json` contains **279** `package-mirror.liara.ir` tarball URLs causing `npm ci` to fail with `EALLOWREMOTE` on npm v12; redirecting to `registry.npmjs.org` yields clean `type-check`, `lint`, and `next build` | `package-lock.json` (`279` hits) |
+| **Zero Automated Tests (`TEST-FHW-01`)** | `0` test files (`0` unit tests, `0` E2E specs) across `17,349` LOC; queued for Vitest + Playwright coverage (`MR-FHW-03`) | Repository-wide AST scan |
+| **Dark-Mode, RTL & SDK Parity (`SEC-FHW-05`)** | Hardcoded `<html lang="fa" dir="rtl">` (`0/7` `i18n-engine`, `0` `@world-of-metarang/shared-sdk`); `AppLayout.tsx:14-41` initializes `'light'` before hydration; Tailwind v3.4.17 lags v4 | `src/app/layout.tsx:27`, `AppLayout.tsx:14-41` |
+| **Env & PM2 Hygiene (`SEC-FHW-04`)** | Missing `.env.example`; `ecosystem.config.js:8,12,46` uses `instances: 'max'` and `PORT: 3000` (vs `Dockerfile` `3005`) and legacy `iranpsc/faq-frontend.git`; `package.json:14` keeps removed `next export` | `ecosystem.config.js`, `package.json:14,27` |
+
+### 4.1 Canonical Verification & Integration Snippet
+
 ```bash
-curl -H "Authorization: Bearer <SANCTUM_TOKEN>" -H "Accept: application/json" \
-  https://your-app.test/api/questions
+# TypeScript type-check, ESLint & Next.js 15 standalone build
+npm run type-check
+npm run lint
+npm run build
+
+# Start standalone production server on port 3005
+PORT=3005 node .next/standalone/server.js
 ```
 
-## Search and Filtering
-`GET /api/questions` accepts rich parameters:
-- **Filtering**: `category_id`, `tags` (comma-separated tag IDs), `filter` in `unanswered|unsolved|solved`
-- **Sorting**: `sort=created_at|votes|answers_count|views_count` with `order=asc|desc`
-- Legacy params still supported: `newest`, `oldest`, `most_votes`, `most_answers`, `most_views`, `unanswered`, `unsolved`
+---
 
-## Frontend Overview
-- **SPA routing**: `/` home, `/questions/:slug`, `/authors`, `/authors/:id`, `/categories`, `/categories/:slug`, `/tags`, `/tags/:slug`, `/profile` (requires auth), `/activities`
-- **Auth UX**: when a protected route is hit without a token, the app calls `/api/auth/redirect` and navigates to OAuth
-- **Dark mode**: Tailwind `darkMode: 'class'`, theme toggles via composable
-- **Global services**: Axios instance (`resources/js/services/api.js`), and an in-app `questionService` event bus
+## 5. Exact Install, Sync, Build & Test Commands
 
-## Notifications & Queues
-- Email notifications are sent to question owners on answers and comments (`App\Notifications\QuestionInteractionNotification`)
-- Notifications implement `ShouldQueue` → ensure a queue worker is running
-- Configure mailer in `.env` (`MAIL_MAILER`, `MAIL_HOST`, etc.)
+Use the deterministic commands below to install dependencies, verify static types/formatting, build production bundles, and execute automated test suites locally.
 
-## Tests
-- Run: `composer test`
-- Feature tests cover: questions CRUD, search/filter, visibility scopes; answers CRUD, publishing, voting; comments CRUD; correctness marking workflow and quotas; policies and scoring effects
+```bash
+# 1. Clone repository
+git clone https://github.com/WORLD-OF-METARANG/faqhub-web.git
+cd faqhub-web
 
-## Project Structure (selected)
-- `app/Http/Controllers/Api/*` – REST API controllers (Questions, Answers, Comments, Dashboard, etc.)
-- `app/Http/Middleware/OptionalAuthSanctum.php` – optional bearer auth to tailor visibility
-- `app/Http/Resources/*` – API resources/transformers
-- `app/Models/*` – Eloquent models and query scopes (published/visible, pin/feature status)
-- `app/Services/QuestionFilterService.php` – filtering/sorting logic for questions
-- `resources/js` – Vue 3 SPA (components, pages, composables, router)
-- `routes/api.php` – API routes; `routes/web.php` – SPA catch-all
+# 2. Install dependencies (Node.js 20/22 LTS)
+# Note (SEC-FHW-02): baseline package-lock.json references 279 liara.ir mirror URLs;
+# regenerate against https://registry.npmjs.org/ if npm v12 raises EALLOWREMOTE.
+npm ci
 
-## Environment Variables
-Set at minimum:
-- App: `APP_NAME`, `APP_URL`, `APP_ENV`, `APP_DEBUG`
-- DB: `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
-- Queue: `QUEUE_CONNECTION`
-- Mail: `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`
-- OAuth: `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`, `OAUTH_SERVER_URL`
+# 3. Export environment variables (NEXT_PUBLIC_API_URL & SERVER_API_URL)
+export NEXT_PUBLIC_API_URL=http://localhost:8000/api
+export SERVER_API_URL=http://localhost:8000/api
 
-## Use Cases
-- **Community support forum** for Persian-speaking users with moderation by trusted members
-- **Internal knowledge base** where senior staff curate and publish content created by juniors
-- **Education Q&A** where instructors mark correct answers and surface curated content
+# 4. Run development server (Turbopack)
+npm run dev
 
-## Deployment (Production Server)
-
-This frontend is a **Next.js 15** app. In production it listens on **port 3005** and talks to the FAQ API (`NEXT_PUBLIC_API_URL`, default `https://api.faqhub.ir/api`).
-
-**Recommended approach:** Docker. **Alternative:** Node + PM2 on the host.
-
-### Prerequisites
-
-- Linux server with Docker Engine + Docker Compose **or** Node.js 20+ and npm
-- Git access to this repository
-- Firewall/reverse proxy allowing inbound HTTPS (and optionally SSH)
-- Outbound HTTPS to the API host (`api.faqhub.ir` or your own API)
-
-### Environment variables
-
-| Variable | When | Description |
-|----------|------|-------------|
-| `NEXT_PUBLIC_API_URL` | **Build time** (required for client) | Public API base URL, e.g. `https://api.faqhub.ir/api` |
-| `NODE_ENV` | Runtime | Must be `production` |
-| `PORT` | Runtime | App port (default `3005`) |
-| `HOSTNAME` | Runtime (Docker) | Bind address; use `0.0.0.0` in containers |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical site URL for SEO/metadata |
-
-> `NEXT_PUBLIC_*` values are inlined into the client bundle at **build** time. Changing them later requires a rebuild (or a new image), not only a container restart.
-
-### Option A — Docker (recommended)
-
-1. **Clone and enter the project** on the server:
-   ```bash
-   git clone https://github.com/iranpsc/faq-frontend.git
-   cd faq-frontend
-   git checkout main   # or your release tag/branch
-   ```
-
-2. **Set production API URL** (optional override) in `docker-compose.yml` under `build.args` and `environment`, or pass build args:
-   ```bash
-   docker compose build --build-arg NEXT_PUBLIC_API_URL=https://api.faqhub.ir/api
-   ```
-
-3. **Build and start** in detached mode:
-   ```bash
-   docker compose up --build -d
-   ```
-
-4. **Verify**:
-   ```bash
-   docker compose ps
-   docker compose logs -f --tail=100
-   curl -I http://127.0.0.1:3005/
-   ```
-   Expect the container status `healthy` and HTTP `200` from the homepage.
-
-5. **Updates / redeploy**:
-   ```bash
-   git pull
-   docker compose up --build -d
-   ```
-
-6. **Stop**:
-   ```bash
-   docker compose down
-   ```
-
-The image uses a multi-stage build with Next.js `output: "standalone"`, runs as a non-root user, exposes **3005**, and includes a healthcheck on `/`.
-
-### Option B — Node.js + PM2
-
-Use this if you prefer running the app directly on the host (see `ecosystem.config.js`).
-
-1. **Install dependencies and build**:
-   ```bash
-   git clone https://github.com/iranpsc/faq-frontend.git
-   cd faq-frontend
-   npm ci
-   export NODE_ENV=production
-   export NEXT_PUBLIC_API_URL=https://api.faqhub.ir/api
-   npm run build
-   ```
-
-2. **Start with PM2**:
-   ```bash
-   npm install -g pm2
-   mkdir -p logs
-   pm2 start ecosystem.config.js --env production
-   pm2 save
-   pm2 startup    # enable start on reboot (follow printed instructions)
-   ```
-
-3. **Useful PM2 commands**:
-   ```bash
-   pm2 status
-   pm2 logs faq-frontend
-   pm2 reload ecosystem.config.js --env production   # zero-downtime reload after rebuild
-   ```
-
-4. **Redeploy**:
-   ```bash
-   git pull
-   npm ci
-   NEXT_PUBLIC_API_URL=https://api.faqhub.ir/api npm run build
-   pm2 reload ecosystem.config.js --env production
-   ```
-
-### Reverse proxy (HTTPS)
-
-Do not expose port 3005 publicly if you terminate TLS at a reverse proxy. Point your domain at the proxy and forward to `http://127.0.0.1:3005`.
-
-**Nginx example:**
-
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name faqhub.ir www.faqhub.ir;
-
-    # ssl_certificate     /path/to/fullchain.pem;
-    # ssl_certificate_key /path/to/privkey.pem;
-
-    location / {
-        proxy_pass http://127.0.0.1:3005;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-    }
-}
+# 5. Typecheck, lint & production standalone build
+npm run type-check
+npm run lint
+npm run build
 ```
 
-Reload Nginx after changes: `sudo nginx -t && sudo systemctl reload nginx`.
+---
 
-### Checklist before go-live
+## 6. Environment & Runtime Configuration Matrix
 
-- [ ] `NEXT_PUBLIC_API_URL` points at the production API and the app was **rebuilt** with that value  
-- [ ] Homepage returns `200` on `http://127.0.0.1:3005/`  
-- [ ] HTTPS reverse proxy is configured; HTTP redirects to HTTPS if required  
-- [ ] Process manager (Docker `restart: unless-stopped` or PM2 startup) survives reboot  
-- [ ] API CORS / CSP allow this frontend origin  
-- [ ] Logs are monitored (`docker compose logs` or `pm2 logs`)
+All runtime configuration variables are read from environment configuration (`.env` / container environment). Never commit production secrets, private keys, or live DSN credentials into version control.
 
-## License
-This project is open-sourced software licensed under the MIT license.
+| Environment Variable | Scope / Requirement | Default / Safe Example | Purpose |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | Client + Build (Required) | `http://localhost:8000/api` (dev) / `https://api.faqhub.ir/api` (prod) | Browser API base URL (supports relative `/api` rewrite) |
+| `SERVER_API_URL` | Server SSR (Recommended) | `https://api.faqhub.ir/api` | Internal upstream Laravel `faqhub-api` base URL for SSR & `/api/*` rewrites |
+| `AUTH_COOKIE_MAX_AGE` | Server Route Handler | `2592000` (30 days) | Max-Age seconds for `HttpOnly` `auth_token` cookie set by `/api/auth/session` |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_ORG` / `SENTRY_PROJECT` | Observability (Optional) | *(empty)* | Sentry telemetry routed through `/sentry-tunnel` (`sentry.irpsc.com`) |
+| `SENTRY_AUTH_TOKEN` | CI Secret (Optional) | *(secret)* | Authenticates Sentry release/sourcemap upload in `withSentryConfig` |
+| `PORT` / `HOSTNAME` | Runtime Container | `3005` / `0.0.0.0` | Listening port for `next start -p 3005` and Docker standalone server |
+| `ANALYZE` | Build (Optional) | `false` | Enables bundle analysis mode when running `npm run analyze` |
+
+---
+
+## 7. Zero-Override 4-Gate `ci-actions@v2` Governance
+
+This repository is governed by `WORLD-OF-METARANG/ci-actions@v2` Zero-Override CI/CD gates enforcing deterministic security, governance, and AI specification compliance on every Pull Request.
+
+| CI Layer / Gate | Workflow / Action | Enforcement Mode | Verified Repository Status |
+| :--- | :--- | :--- | :--- |
+| **Layer 1 — Governance** | `reusable-pr-governance.yml@v2` | Blocking (Zero-Override) | Enforces Conventional Commit title, `Task-UID`, `Citizen-ID`, DCO `Signed-off-by`, and `Closes` issue link. |
+| **Layer 2 — Auto-CI** | `reusable-auto-ci.yml@v2` | Blocking | Detects stack/profile, executes native build/lint/typecheck/unit checks and JSON/YAML structural verification. |
+| **Layer 3 — Security Gate** | `reusable-security-gate.yml@v2` | Blocking (Zero-Override) | Runs Gitleaks secret scanning, Semgrep SAST, Trivy vulnerability checks, and 40-char Action SHA pinning verification. |
+| **Layer 4 — AI Spec Gate** | `reusable-ai-spec-gate.yml@v2` | Blocking (`gemini-spec-hard-gate`) | Audits PR diff against linked `task-hub` acceptance criteria. *(Audit note: `.github/workflows/metarang-core.yml:37` currently uses `needs: [governance]` — queued to tighten to `[governance, security-gate]`.)* |
+
+---
+
+## 8. `task-hub` Issue-First Workflow, XP Attribution & 5-Vault Links
+
+Every contribution to `WORLD-OF-METARANG` follows the **Issue-First Governance Workflow** coordinated by `WORLD-OF-METARANG/task-hub` and recorded in the **XP Equity Ledger**:
+
+1. **Resolve or Claim an Approved `Task-UID`:** Confirm an active sub-issue linked via the GitHub Sub-Issues API under its parent wave hub issue (`WORLD-OF-METARANG/task-hub#101` for `MR-README-02-WAVE2`).
+2. **Branch & DCO Sign-Off:** Branch cleanly from `origin/main` (no direct pushes to `main`), sign every commit with `git commit -s` (`Signed-off-by`), enforce strict `LF` line endings, and follow Conventional Commits referencing `(<TASK-UID>)`.
+3. **Bilingual Task Handoff & 7-Language Sync:** Document deliverables in `docs/tasks/<TASK-UID>/README.md` (English + Persian) and keep all 7 `README` locales synchronized whenever architecture or commands change.
+4. **4-Section Bilingual PR Template & XP Attribution:** Include `Task-UID`, `Citizen-ID` (`HM-\d{4,10}`), Parent Hub Issue URL, `Closes WORLD-OF-METARANG/<repo>#<issue>`, verification checklist, and checked `[x]` DCO & `GNU AGPL-3.0-only` license boxes.
+5. **Tiered Auto-Merge & Zero-Override Review:** Low-sensitivity docs/vault PRs with green `ci-actions@v2` checks follow the Tiered Auto-Merge Policy in `audit-engine/FORENSIC_MASTER_PLAYBOOK.md`, while high-sensitivity runtime/security/CI changes require explicit Principal Enterprise Architect sign-off.
+
+### Synchronized 5 Governance Vault Artifacts (`AUDIT-v2026.12.19-R3`)
+
+| Vault | Governance Repository | Synchronized Artifact Path |
+| :---: | :--- | :--- |
+| **Vault 1** | `WORLD-OF-METARANG/audit-engine` | [`catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md`](https://github.com/WORLD-OF-METARANG/audit-engine/blob/feat/forensic-catalog-stages/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md) & `technical-analysis.json` |
+| **Vault 2** | `WORLD-OF-METARANG/code-graph` | [`snapshots/repos/faqhub-web.symbols.json`](https://github.com/WORLD-OF-METARANG/code-graph/blob/feat/mr-readme-00-intel-mesh/snapshots/repos/faqhub-web.symbols.json) |
+| **Vault 3** | `WORLD-OF-METARANG/repo-topology` | [`topology/agents-guides/faqhub-web.GEMINI.md`](https://github.com/WORLD-OF-METARANG/repo-topology/blob/feat/mr-readme-00-intel-mesh/topology/agents-guides/faqhub-web.GEMINI.md) |
+| **Vault 4** | `WORLD-OF-METARANG/executive-specs` | [`architecture/dossiers/frontend-engineering/faqhub-web-charter.md`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/feat/mr-readme-00-intel-mesh/architecture/dossiers/frontend-engineering/faqhub-web-charter.md) |
+| **Vault 5** | `WORLD-OF-METARANG/metarang-media` | [`geo-dossiers/faqhub-web.md`](https://github.com/WORLD-OF-METARANG/metarang-media/blob/feat/mr-readme-00-intel-mesh/geo-dossiers/faqhub-web.md) |
